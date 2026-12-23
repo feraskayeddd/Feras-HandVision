@@ -61,12 +61,12 @@ def _monitor(index):
 
 def _validate_region(region, monitor):
     if not isinstance(region, list) or len(region) != 4:
-        raise ValueError("منطقة الالتقاط يجب أن تحتوي على أربع قيم.")
+        raise ValueError("The capture area must contain four values.")
     left, top, right, bottom = [int(value) for value in region]
     if left < 0 or top < 0 or right > monitor["width"] or bottom > monitor["height"]:
-        raise ValueError("منطقة الالتقاط خارج حدود الشاشة.")
+        raise ValueError("The capture area is outside the display bounds.")
     if right <= left or bottom <= top:
-        raise ValueError("منطقة الالتقاط غير صالحة.")
+        raise ValueError("The capture area is invalid.")
     return [left, top, right, bottom]
 
 
@@ -77,7 +77,7 @@ def update_config(payload):
     crop_region = _validate_region(payload.get("crop_region", current["crop_region"]), monitor)
     confidence = float(payload.get("confidence", current["confidence"]))
     if not 0.05 <= confidence <= 1:
-        raise ValueError("درجة الثقة يجب أن تكون بين 0.05 و1.")
+        raise ValueError("Confidence must be between 0.05 and 1.")
     updated = {"display_index": display_index, "crop_region": crop_region, "confidence": confidence}
     save_config(updated)
     return updated

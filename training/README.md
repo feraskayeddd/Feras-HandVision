@@ -1,20 +1,13 @@
-# بيانات تدريب Feras Card Tracker
+# Feras Card Tracker Training Data
 
-مجلد `snapshots` يحفظ اللقطات الخام من الطاولة. اجمع 200 لقطة على الأقل، ومن الأفضل 400–800 لقطة تشمل:
+The `snapshots` folder stores raw card-table captures. Collect at least 200 images, preferably 400–800, including full, partially visible, and overlapping cards.
 
-- بطاقات كاملة ونصف ظاهرة.
-- بطاقات متداخلة من الجهات الأربع.
-- كل الألوان والرموز والقيم.
-- الحالات التي أخطأ فيها النموذج الحالي.
-
-بعد الجمع، قسّم الصور تقريبًا إلى 80% في `images/train` و20% في `images/val`.
-
-لكل صورة، أنشئ ملف تسمية بنفس الاسم داخل مجلد `labels` المقابل وفق تنسيق YOLO:
+Split images approximately 80/20 between `images/train` and `images/val`. For every image, create a label file with the same name under the matching `labels` folder using YOLO format:
 
 ```text
 <class_id> <center_x> <center_y> <width> <height>
 ```
 
-القيم الأربع تكون من 0 إلى 1 نسبة إلى حجم الصورة. ترتيب الفئات موجود في `data.yaml`؛ مثلًا `AS` رقمها 0 و`2S` رقمها 1.
+The four geometry values are normalized from 0 to 1. Class order is defined in `data.yaml`; for example, `AS` is class 0 and `2S` is class 1.
 
-لا ننسخ الصور أو نوسمها تلقائيًا لأن اسم البطاقة وحدودها يجب أن تأتي من مراجعة بشرية دقيقة. بعد إكمال الوسم، يمكن تدريب نموذج جديد على هذه البيانات واستبدال `best.pt` بالنموذج الناتج.
+Images and labels are excluded from Git by default. Once labels are complete, train a replacement model and place the resulting `best.pt` in the project root.

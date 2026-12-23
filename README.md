@@ -1,10 +1,8 @@
 # Feras Card Tracker
 
-نسخة Feras القابلة للضبط من أداة كشف البطاقات. تتضمن صفحة معايرة لاختيار الشاشة ومنطقة البطاقات، حفظ الإعدادات، ورزمة نصية مزدوجة لإظهار البطاقات التي تم اكتشافها.
+A configurable card-table vision tracker with display calibration, capture-area selection, training snapshots, and a double-deck status view.
 
-## التشغيل
-
-من داخل مجلد المشروع، أنشئ بيئة Python ثم ثبّت المتطلبات:
+## Run locally
 
 ```powershell
 python -m venv .venv
@@ -13,16 +11,12 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-بعدها افتح `http://127.0.0.1:5001` واختر منطقة البطاقات من صفحة المعايرة.
+Open `http://127.0.0.1:5001`, select the display, capture a preview, draw the card area, and save the calibration.
 
-## الإعدادات
+## Local-only files
 
-ينشئ التطبيق ملف `capture_config.json` بعد حفظ منطقة الالتقاط. يمكن نسخه احتياطيًا أو حذفه لإعادة المعايرة من الصفر.
+The model file `best.pt`, calibration settings, and training snapshots are excluded from Git. Keep a private copy of `best.pt` in the project root before running the application.
 
-## ملفات محلية لا تُرفع
+## Model accuracy
 
-النموذج `best.pt`، لقطة المعايرة، ولقطات التدريب لا تدخل إلى GitHub. احتفظ بنسخة خاصة من `best.pt` داخل جذر المشروع قبل تشغيل الأداة.
-
-## ملاحظة
-
-دقة التعرف مرتبطة بالنموذج `best.pt` وبمدى تشابه شكل الطاولة مع صور التدريب. تحسين التعرف على البطاقات الجزئية يتطلب بيانات تدريب تتضمن بطاقات محجوبة أو نصف ظاهرة.
+Accuracy depends on the compatibility of `best.pt` with the selected card-table layout. Improving recognition of partially visible cards requires labeled training images with partial and overlapping cards.
