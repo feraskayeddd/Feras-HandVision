@@ -1,0 +1,22 @@
+# Local Python and IDE files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+
+# Local application data
+capture_config.json
+snapshots/
+frontend/temp/
+frontend/live_view.png
+frontend/screen_preview.jpg
+
+# Large or generated assets
+best.pt
+*.avi
+cropped_screenshot.png
+
+# Training images and annotation output stay local by default
+training/images/
+training/labels/
